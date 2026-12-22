@@ -1,0 +1,15 @@
+services:
+    mongodb:
+      image: mongo:latest
+      container_name: mongodb
+      ports:
+        - '127.0.0.1:27017:27017'
+      environment:
+        MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?Set Mongo administrator username}
+        MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Set Mongo administrator password}
+      volumes:
+        - mongodb_data:/data/db
+
+volumes:
+    mongodb_data:
+        

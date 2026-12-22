@@ -1,0 +1,33 @@
+.env
+
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Frontend
+node_modules/
+dist/
+.vercel/
+
+# Confidential documents
+uploads/
+samples/
+backups/
+logs/
+
+# Local databases
+mongo_data/
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/

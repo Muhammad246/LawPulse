@@ -1,0 +1,47 @@
+# Demonstration only. Creating a Blueprint starts a deployment.
+services:
+  - type: web
+    name: lawpulse-api
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt && python -m pip check && python -c "from app.demo import samples; samples(); from app.service.groq_analyse import fixed_tokens; fixed_tokens()"
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --no-access-log
+    healthCheckPath: /ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DOCUMENT_MODE
+        value: synthetic
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      - key: TIKTOKEN_CACHE_DIR
+        value: .tiktoken-cache
+      - key: OUTPUT_TOKENS
+        value: "4608"
+      - key: GROQ_TPM
+        value: "8000"
+      - key: GROQ_TPD
+        value: "200000"
+      - key: GROQ_RPM
+        value: "10"
+      - key: GROQ_RPD
+        value: "100"
+      - key: ANALYSIS_CONCURRENCY
+        value: "1"
+      - key: PROVIDER_SECONDS
+        value: "65"
+      - key: MONGO_DATABASE
+        value: lawpulse
+      - key: MONGODB_URI
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FORWARDED_ALLOW_IPS
+        sync: false

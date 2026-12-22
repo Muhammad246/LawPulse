@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-300 -300 600 600" fill="none" stroke="#C3A675" stroke-width=".7">
+  <defs>
+    <g id="leaf">
+      <path d="M0 -290 Q-91 -185 0 -57 Q91 -185 0 -290Z M0 -278 Q-78 -181 0 -71 Q78 -181 0 -278Z"/>
+      <path d="M0 -260 L-47 -151 L0 -95 L47 -151Z M0 -248 L-41 -151 L0 -103 L41 -151Z"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#leaf"/>
+      <use xlink:href="#leaf" transform="rotate(15)"/>
+      <use xlink:href="#leaf" transform="rotate(30)"/>
+      <use xlink:href="#leaf" transform="rotate(45)"/>
+      <use xlink:href="#leaf" transform="rotate(60)"/>
+      <use xlink:href="#leaf" transform="rotate(75)"/>
+    </g>
+  </defs>
+  <circle r="295"/><circle r="290"/><circle r="267" stroke-dasharray="1 4"/>
+  <circle r="226"/><circle r="220"/><circle r="117"/><circle r="108"/>
+  <use xlink:href="#quarter"/>
+  <use xlink:href="#quarter" transform="rotate(90)"/>
+  <use xlink:href="#quarter" transform="rotate(180)"/>
+  <use xlink:href="#quarter" transform="rotate(270)"/>
+</svg>

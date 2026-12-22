@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 540">
+<defs>
+<pattern id="h" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L3 0" stroke="#897958" stroke-width=".6"/></pattern>
+<pattern id="dent" width="9" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V8H5V0" fill="url(#h)" stroke="#897958"/></pattern>
+<g id="pillar">
+<path d="M5 39L1 347H57L53 39Z" fill="#f8f7f4"/>
+<path d="M7 44l-3 290" stroke-width="0.65"/><path d="M11.6 44l-2.3 290" stroke-width="2"/><path d="M16.2 44l-1.6 290" stroke-width="0.65"/><path d="M20.799999999999997 44l-0.9000000000000004 290" stroke-width="0.65"/><path d="M25.4 44l-0.20000000000000018 290" stroke-width="2"/><path d="M30 44l0.5 290" stroke-width="0.65"/><path d="M34.599999999999994 44l1.1999999999999993 290" stroke-width="0.65"/><path d="M39.199999999999996 44l1.8999999999999995 290" stroke-width="2"/><path d="M43.8 44l2.5999999999999996 290" stroke-width="0.65"/><path d="M48.4 44l3.3 290" stroke-width="0.65"/>
+<path d="M-6 0H64V7H-6ZM-3 9H61V14H-3ZM0 15Q0 26 7 31H51Q58 26 58 15ZM4 33H54V38H4Z" fill="url(#h)"/>
+<path d="M1 19H57M3 24H55M6 28H52"/>
+</g></defs>
+<g stroke="#897958" stroke-width="1" fill="none" transform="translate(-22 32)">
+<path d="M0 8L385 169V178L0 18ZM0 23L379 182H0ZM0 33L335 174H0Z" fill="url(#h)"/>
+<path d="M0 40L304 168H0Z" fill="#f8f7f4"/>
+<path d="M0 47L275 163H0ZM0 52L250 158H0Z"/>
+<path d="M0 182H380V188H0M0 191H370V205H0M0 208H362V239H0M0 242H365V248H0" fill="url(#h)"/>
+<path d="M0 193H370V203H0" fill="url(#dent)"/>
+<path d="M0 213H356V234H0M0 251H351V540H0" fill="url(#h)"/>
+<use href="#pillar" x="0" y="251"/><use href="#pillar" x="73" y="251"/><use href="#pillar" x="146" y="251"/><use href="#pillar" x="219" y="251"/><use href="#pillar" x="292" y="251"/>
+</g></svg>

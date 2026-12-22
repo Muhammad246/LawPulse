@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>LawPulse</title>
+  <rect width="32" height="32" rx="6" fill="#14263D"/>
+  <g fill="none" stroke="#C3A675" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 5v21M9 26h14M5 10l11-3 11 3"/>
+    <path d="M8 10l-4 8a5 5 0 0 0 8 0zM24 10l-4 8a5 5 0 0 0 8 0z"/>
+  </g>
+</svg>
