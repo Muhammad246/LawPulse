@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../services/api';
+import { signOut } from '../services/api';
 import { LogOut, PanelLeft, ChevronRight, Plus, House } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import { Theme } from '../components/Navbar';
@@ -8,8 +8,7 @@ export default function DashboardLayout({ title, children, actions }) {
   const [logoutError, fail] = useState(false);
   async function logout() {
     try {
-      await api.post('/auth/logout');
-      window.location.replace('/');
+      await signOut();
     } catch {
       fail(true);
     }

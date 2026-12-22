@@ -169,3 +169,34 @@ test('each contract row exposes a named delete action beside review', async () =
   assert.match(html, /aria-label="Delete contract Other.txt"/);
   assert.match(html, /href="\/analysis\/a"/);
 });
+
+test('successful logout replaces the current route with home, including in other tabs', async () => {
+  const { default: api, signOut, handleSessionChange } = await server.ssrLoadModule('/src/services/api.js');
+  const previous = api.defaults.adapter;
+  const routes = [];
+  let event;
+  globalThis.window = {
+    location: { replace: (path) => routes.push(path) },
+    localStorage: { setItem: (key, newValue) => { event = { key, newValue }; } },
+  };
+  try {
+    api.defaults.adapter = async (config) => {
+      assert.equal(config.url, '/auth/logout');
+      assert.equal(config.method, 'post');
+      return { config, status: 200, data: {} };
+    };
+    await signOut();
+    assert.deepEqual(routes, ['/']);
+    handleSessionChange(event, () => assert.fail('logout should not trigger login'));
+    assert.deepEqual(routes, ['/', '/']);
+    window.localStorage.setItem = () => { throw new Error('Storage disabled'); };
+    await signOut();
+    assert.deepEqual(routes, ['/', '/', '/']);
+    api.defaults.adapter = async () => { throw new Error('Offline'); };
+    await assert.rejects(signOut(), /Offline/);
+    assert.equal(routes.length, 3);
+  } finally {
+    api.defaults.adapter = previous;
+    delete globalThis.window;
+  }
+});

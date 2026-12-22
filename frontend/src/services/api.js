@@ -23,7 +23,12 @@ api.interceptors.response.use(
       typeof window !== 'undefined'
     ) {
       // Notify other tabs without storing any session credentials.
-      window.localStorage.setItem('lex-session-change', String(Date.now()));
+      const action = response.config.url === '/auth/logout' ? 'logout' : 'login';
+      try {
+        window.localStorage.setItem('lex-session-change', `${action}:${Date.now()}`);
+      } catch {
+        // Storage restrictions must not turn a successful auth response into a failure.
+      }
     }
     return response;
   },
@@ -37,6 +42,20 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+export async function signOut() {
+  await api.post('/auth/logout');
+  window.location.replace('/');
+}
+
+export function handleSessionChange(event, expire) {
+  if (event.key !== 'lex-session-change') return;
+  if (event.newValue?.startsWith('logout:')) {
+    window.location.replace('/');
+    return;
+  }
+  expire();
+}
 
 export function extractErrorMessage(error) {
   if (['ECONNABORTED', 'ETIMEDOUT'].includes(error.code)) {

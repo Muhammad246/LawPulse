@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import api, { extractErrorMessage } from '../services/api';
+import api, { extractErrorMessage, handleSessionChange } from '../services/api';
 import '../layouts/auth.css';
 
 const destination =
@@ -22,9 +22,7 @@ export default function Session() {
       setEntered(false);
       setNotice('Please sign in again.');
     };
-    const sessionChanged = (event) => {
-      if (event.key === 'lex-session-change') expire();
-    };
+    const sessionChanged = (event) => handleSessionChange(event, expire);
     const restored = (event) => {
       if (event.persisted) window.location.reload();
     };
