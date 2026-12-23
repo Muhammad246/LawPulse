@@ -10,6 +10,18 @@
       "destination": "https://lawpulse-api-a46p.onrender.com/:path*"
     },
     {
+      "source": "/api/",
+      "destination": "https://lawpulse-api-a46p.onrender.com/"
+    },
+    {
+      "source": "/api/contracts/",
+      "destination": "https://lawpulse-api-a46p.onrender.com/contracts/"
+    },
+    {
+      "source": "/api/analysis/",
+      "destination": "https://lawpulse-api-a46p.onrender.com/analysis/"
+    },
+    {
       "source": "/(login|register|dashboard|contracts|upload|history|settings|analysis|analysis/[^/]+)",
       "destination": "/index.html"
     }
