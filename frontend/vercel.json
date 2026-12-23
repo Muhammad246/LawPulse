@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://lawpulse-api.invalid/:path*"
+      "destination": "https://lawpulse-api-a46p.onrender.com/:path*"
     },
     {
       "source": "/(login|register|dashboard|contracts|upload|history|settings|analysis|analysis/[^/]+)",
